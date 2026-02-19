@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Row, Col, Drawer } from "antd";
 import { withTranslation, TFunction } from "react-i18next";
+import { useHistory } from "react-router-dom";
 import Container from "../../common/Container";
 import { SvgIcon } from "../../common/SvgIcon";
 import { Button } from "../../common/Button";
 import {
   HeaderSection,
   LogoContainer,
+  LogoText,
   Burger,
   NotHidden,
   Menu,
@@ -18,6 +20,7 @@ import {
 
 const Header = ({ t }: { t: TFunction }) => {
   const [visible, setVisibility] = useState(false);
+  const history = useHistory();
 
   const toggleButton = () => {
     setVisibility(!visible);
@@ -26,9 +29,18 @@ const Header = ({ t }: { t: TFunction }) => {
   const MenuItem = () => {
     const scrollTo = (id: string) => {
       const element = document.getElementById(id) as HTMLDivElement;
-      element.scrollIntoView({
-        behavior: "smooth",
-      });
+      if (element) {
+        element.scrollIntoView({
+          behavior: "smooth",
+        });
+      } else {
+        history.push("/");
+        // Attempt to scroll after navigation if needed, or rely on user scrolling
+        setTimeout(() => {
+          const el = document.getElementById(id) as HTMLDivElement;
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
       setVisibility(false);
     };
     return (
@@ -42,14 +54,10 @@ const Header = ({ t }: { t: TFunction }) => {
         <CustomNavLinkSmall onClick={() => scrollTo("product")}>
           <Span>{t("Product")}</Span>
         </CustomNavLinkSmall>
-        <CustomNavLinkSmall
-          style={{ width: "180px" }}
-          onClick={() => scrollTo("contact")}
-        >
-          <Span>
-            <Button>{t("Contact")}</Button>
-          </Span>
+        <CustomNavLinkSmall onClick={() => history.push("/graphs")}>
+          <Span>{t("Graphs")}</Span>
         </CustomNavLinkSmall>
+
       </>
     );
   };
@@ -59,7 +67,7 @@ const Header = ({ t }: { t: TFunction }) => {
       <Container>
         <Row justify="space-between">
           <LogoContainer to="/" aria-label="homepage">
-            <SvgIcon src="logo.svg" width="101px" height="64px" />
+            <LogoText>Algoritmos</LogoText>
           </LogoContainer>
           <NotHidden>
             <MenuItem />

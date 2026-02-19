@@ -43,6 +43,19 @@ export const LogoContainer = styled("div")`
   position: relative;
 `;
 
+export const LogoText = styled("h6")`
+    font-family: 'Motiva Sans Bold', serif;
+    font-size: 2rem;
+    color: #2e186a;
+    margin: 0;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+        color: #18216d;
+    }
+`;
+
 export const Para = styled("div")`
   color: #18216d;
   font-size: 14px;
